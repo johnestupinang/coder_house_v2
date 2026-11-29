@@ -54,6 +54,26 @@ let promedios = document.getElementById("promedios_cursos")
 let resumen = document.querySelector("#resumen")
 let mensaje = document.querySelector("#mensaje")
 
+//Storage in localStorage
+
+function historialAlumnos () {
+    localStorage.setItem("lista_alumnos", JSON.stringify(alumnos))
+}
+
+function cargarHistorial () {
+    let listaAlumnosHistorial = localStorage.getItem("lista_alumnos") ?? []
+    let listaAlumnos = []
+
+    listaAlumnosHistorial.forEach(
+        (alumno) => {
+            const {nombre, apellido, curso, docente, notas} = alumno
+            const alumnoGuardado = new Alumno (nombre, apellido, curso, docente, notas)
+            listaAlumnos.push(alumnoGuardado)
+        }
+    )
+    return listaAlumnos
+}
+
 // Mostrar/Ocultar mensajes
 function mostrarMensajes (textoAEnviar, tipoMensaje) {
     mensaje.innerHTML = 
@@ -139,14 +159,8 @@ function filtrarAlumnosPorEstado (listaAlumnos) {
 
 //curso
 function filtrarAlumnosPorCurso (listaAlumnos) {
-
     let curso = filtroPorCurso.value
-    if(curso === "todos") {
-        return listaAlumnos
-    } else {
-        return listaAlumnos.filter((alumno) => alumno.curso === curso)
-    }
-
+    return curso === "todos" ? listaAlumnos : listaAlumnos.filter((alumno) => alumno.curso === curso)
 }
 
 //Obtener alumnos
@@ -250,6 +264,7 @@ function eliminarAlumnoPorId(idAlumno){
     let alumnoAEliminar = filtrarAlumnoPorId(idAlumno)
     alumnos = alumnos.filter((alumno) => alumno.id !== idAlumno)
 
+    historialAlumnos()
     cargarFiltroCursos()
     resumenAlumnos()
     promediosPorCurso()
@@ -279,11 +294,7 @@ const listarAlumnos = () => {
             (alumno) => {
 
                 let estado = alumno.obtenerEstado()
-                let claseEstado = "estado_aprobado"
-
-                if(estado === reprobado) {
-                    claseEstado = "estado_reprobado"
-                }
+                let claseEstado = estado === reprobado ? "estado_reprobado" : "estado_aprobado"
 
                 let alumnoLi = document.createElement("li")
                 alumnoLi.innerHTML =
@@ -362,6 +373,7 @@ function cargarAlumnos () {
 
     const alumno = new Alumno(nombreAlumno, apellidoAlumno, cursoAlumno, docenteAlumno, notas)
     alumnos.push(alumno)
+    historialAlumnos()
 
     limpiarFormulario()
     refrescarFormulario(alumno.id)
@@ -374,6 +386,9 @@ function cargarAlumnos () {
 }
 
 function iniciarPrograma () {
+
+    //Cargar el historial de alumnos del localStorage
+    alumnos = cargarHistorial()
 
     //Cargar Alumnos
     botonAgregarAlumno.addEventListener("click", cargarAlumnos)
@@ -392,21 +407,4 @@ function iniciarPrograma () {
 
 }
 
-//Instancia de clase Alumno
-const alumno = new Alumno("Pedro", "Sanchez", "Matematicas", "Fernando Rojas", [3.5, 4.0, 2.5, 5.0])
-const alumno2 = new Alumno("Rosa", "Fernandez", "Español", "Juan Perez", [5.0, 4.0, 4.0, 5.0])
-const alumno3 = new Alumno("Miguel", "Gomez", "Ingles", "Fernando Rojas", [2.0, 1.0, 3.0, 5.0])
-
-alumnos.push(alumno)
-alumnos.push(alumno2)
-alumnos.push(alumno3)
-
-console.log(alumnos)
-
-alumnos.forEach((alumno) => {
-    console.log("Alumno: " + alumno.nombre + " " + alumno.apellido + " tiene un promedio de: " + alumno.calcularPromedio())
-})
-
 iniciarPrograma()
-
-
