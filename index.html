@@ -1,15 +1,101 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>JS - Pre Entrega 6</title>
+        <title>Simulador de notas académicas</title>
+
+        <!-- estilos-->
+        <link rel="stylesheet" href="./css/style.css">
 
         <!-- JS -->
         <script src="./js/main.js" defer></script>
 
     </head>
     <body>
-        <h1>Pre Entrega 6</h1>
+
+        <header class = "encabezado">
+            <h1> Simulador de notas académicas </h1>
+            <p>Registro alumnos, cálculo de promedios y estado.</p>
+        </header>
+
+        <!-- Resumen General -->
+        <section id = "resumen" class = "resumen" aria-label="Resumen general"></section>
+
+        <!-- Promedio por cada curso -->
+        <section class = "panel">
+            <h2> Promedio por curso </h2>
+            <div id = "promedios_cursos" class = "promedios_cursos"></div> 
+        </section>
+
+        <!-- Formulario de registro de alumnos -->
+        <section class = "panel">
+            <h2> Registrar alumno </h2>
+            <form id = "form_alumno" class = "formulario_registro" novalidate>
+
+                <label>
+                    Nombre
+                    <input type = "text" id = "nombre" placeholder = "Ejem: Laura">
+                </label>
+
+                <label>
+                    Apellido
+                    <input type = "text" id = "apellido" placeholder = "Ejem: Martinez">
+                </label>
+
+                <label>
+                    Curso
+                    <input type = "text" id = "curso" placeholder = "Ejem: Español">
+                </label>
+
+                <label>
+                    Docente
+                    <input type = "text" id = "docente" placeholder = "Ejem: Diego Rojas">
+                </label>
+
+                <label>
+                    Cantidad de notas
+                    <input type = "number" id = "cantidad_notas" min = "1" max = "10" placeholder = "Ejem: 4">
+                </label>
+
+                <div id = "campos_notas" class = "campos_notas"></div>
+
+                <button type = "button" id = "agregar_alumno" class = "btn_agregar_alumno"> Agregar alumno</button>
+            </form>
+
+            <p id = "mensaje"></p>
+
+
+        </section>
+
+        <!-- Listado de alumnos -->
+        <section class = "panel">
+            <h2> Listado de alumnos </h2>
+            <div class = "filtros">
+                
+                <label>
+                    Buscar
+                    <input type = "search" id = "buscar_alumno" placeholder = "Nombre o apellido">
+                </label>
+
+                <label>
+                    Curso
+                    <select id = "filtro_por_curso"></select>
+                </label>
+                
+                <label>
+                    Estado
+                    <select id = "filtro_por_estado">
+                        <option value = "todos"> Todos </option>
+                        <option value = "aprobados"> Aprobados </option>
+                        <option value = "reprobados"> Reprobados </option>
+                    </select>
+                </label>
+            </div>
+            
+            <ul id = "contenedor_alumnos" class = "lista_alumnos"></ul>
+
+        </section>
+        
     </body>
 </html>

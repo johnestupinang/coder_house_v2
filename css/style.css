@@ -1,0 +1,283 @@
+/* Estilos Generales */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 20px;
+    background-color: #eef3fa;
+    color: #263238;
+    font-family: Arial, sans-serif;
+}
+
+/* Titulo de cada panel */
+h2 {
+    margin: 0 0 14px 0;
+    font-size: 20px;
+    color: #1b4f8a;
+}
+
+/* Encabezados */
+
+.encabezado {
+    margin-bottom: 20px;
+    padding: 24px;
+    background-color: #1b4f8a;
+    border-radius: 10px;
+}
+
+.encabezado h1{
+    margin: 0 0 6px 0;
+    color: white;
+}
+
+.encabezado p {
+    margin: 0;
+    color: #cfe0f5;
+}
+
+/* Sección: Resumen */
+.resumen {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.caja_resumen {
+    flex: 1;
+    padding: 16px;
+    text-align: center;
+    border-radius: 10px;
+}
+
+.caja_resumen span {
+    display: block;
+    font-weight: bold;
+}
+
+.caja_resumen strong {
+    font-size: 32px;
+}
+
+.total_alumnos {
+    background-color: #d6e6fa;
+    color: #1b4f8a;
+}
+
+.alumnos_aprobados {
+    background-color: #d8f0dc;
+    color: #1e6b2e;
+}
+
+.alumnos_reprobados {
+    background-color: #fbdcdc;
+    color: #b3261e;
+}
+
+
+/* Sección: Panel */
+
+.panel {
+    margin-bottom: 20px;
+    padding: 20px;
+    background-color: white;
+    border-top: 5px solid #2f7bd0;
+    border-radius: 10px;
+}
+
+/* Sección: Promedio por curso */
+
+.promedios_cursos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.curso_promedio {
+    flex: 1 1 200px;
+    padding: 12px 16px;
+    color: #546e7a;
+    background-color: #e8f0fb;
+    border-left: 5px solid #2f7bd0;
+    border-radius: 8px;
+}
+
+.curso_promedio span,
+.curso_promedio strong,
+.curso_promedio p {
+    display: block;
+    margin: 0 0 10px 0;
+}
+
+.curso_promedio span {
+    font-size: 22px;
+    font-weight: bold;
+    color: #263238;
+}
+
+.curso_promedio strong {
+    font-size: 22px;
+    color: #1b4f8a;
+}
+
+.curso_promedio p {
+    font-size: 18px;
+    color: #263238;
+}
+
+
+/* Sección: Formulario y filtros */
+
+.formulario_registro,
+.filtros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.filtros {
+    margin-bottom: 16px;
+    padding: 14px;
+    background-color: #e8f0fb;
+    border-radius: 8px;
+}
+
+.formulario_registro label,
+.filtros label {
+    flex: 1 1 200px;
+    display: block;
+    font-weight: bold;
+    color: #1b4f8a;
+}
+
+input,
+select {
+    display: block;
+    width: 100%;
+    margin-top: 4px;
+    padding: 9px;
+    font-size: 16px;
+    background-color: white;
+    color: #263238;
+    border: 2px solid #b8cbe6;
+    border-radius: 6px;
+}
+
+input:focus,
+select:focus{
+    border-color: #2f7bd0;
+    outline: none;
+}
+
+.campos_notas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    width: 100%;
+}
+
+.campos_notas label {
+    flex: 0 0 110px;
+}
+
+/* Botones */
+button {
+    padding: 10px 20px;
+    font-size: 15px;
+    font-weight: bold;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.btn_agregar_alumno {
+    background-color: #2e8b3d;
+    color: white;
+    border: none;
+}
+
+.btn_agregar_alumno:hover {
+    background-color: #24702f;
+}
+
+.btn_eliminar {
+    background-color: white;
+    color: #b3261e;
+    border: 2px solid #b3261e;
+}
+
+.btn_eliminar:hover {
+    background-color: #b3261e;
+    color: white;
+}
+
+/* Sección: Mensajes */
+.mensaje {
+    margin: 16px 0 0 0;
+    padding: 12px 16px;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+.mensaje.exito {
+    background-color: #d8f0dc;
+    color: #1e6b2e;
+}
+
+.mensaje.error {
+    background-color: #fbdcdc;
+    color: #b3261e;
+}
+
+.mensaje.info {
+    background-color: #d6e6fa;
+    color: #1b4f8a;
+}
+
+/* Sección: Lista de Alumnos */
+
+.lista_alumnos {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.lista_vacia {
+    margin: 0;
+    padding: 20px;
+    text-align: center;
+    color: #546e7a;
+    background-color: f4f7fb;
+    border: 2px dashed #b8cbe6;
+    border-radius: 8px;
+}
+
+.item_alumno {
+    margin-bottom: 10px;
+    padding: 12px 16px;
+    background-color: #f7f9fc;
+    border: 1px solid #d5e0ef;
+    border-radius: 8px;
+}
+
+.datos_alumno {
+    margin: 0 0 8px 0;
+}
+
+.estado_aprobado {
+    padding: 2px 10px;
+    font-weight: bold;
+    color: #1e6b2e;
+    background-color: #d8f0dc;
+    border-radius: 12px;
+}
+
+.estado_reprobado {
+    padding: 2px 10px;
+    font-weight: bold;
+    color: #b3261e;
+    background-color: #fbdcdc;
+    border-radius: 12px;
+}
+

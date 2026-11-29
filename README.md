@@ -6,14 +6,17 @@ Permite registrar alumnos con sus notas, calcular promedio y saber si aprobaron 
 ## Cómo ejecutarlo
 
 1. Descargar/clonar el repositorio.
-2. Abrir el archivo index.html en el navegador (doble clic o clic derecho y abrir con Live Server)
-3. Abre la consola con F12 y ve a la pestaña **Console** para ver los console.log
-4. REsponde los promp del menu para usare el simulador.
+2. Abrir el archivo index.html en el navegador (doble click o click derecho.)
 
-**No se necesita intalar nada**
+**No se necesita instalar nada**
 
 ## Que hace
-Al cargar se crean tres alumnos de ehemplo y se muestran en la consola con su promedio.
+- ** Agregar alumno ** : Permite agregar alumnos definiendo nombres, apellidos, cursos, docentes y notas.
+- ** Validaciones ** : no dejar campos vacios, rangos de notas y presentación de mensajes.
+- ** Estado ** : Presenta si un alumno aprobo o reprobo
+- ** Eliminar ** : Permite eliminar alumnos de la lista de alumnos.
+- ** Buscar ** : Permite buscar alumnos por nombres o apellidos.
+- ** Filtros ** : Permite filtrar por estado o por curso.
 
 ## Autor
 John Fredy Estupiñán Gómez.
