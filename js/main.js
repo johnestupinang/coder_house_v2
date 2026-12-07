@@ -4,9 +4,11 @@ const cantidadMaximaNotas = 10
 const aprobado = "Aprobado"
 const reprobado = "Reprobado"
 const claveListaAlumnos = "lista_alumnos"
+const urlDocentesPorCurso = "./data/docentes.json"
 
 //Definición de arreglos
 let alumnos = []
+let cursosDisponibles = []
 
 //Definiciones de clases
 class Alumno {
@@ -55,9 +57,9 @@ let promedios = document.getElementById("promedios_cursos")
 let resumen = document.querySelector("#resumen")
 let mensaje = document.querySelector("#mensaje")
 let avisoRecordatorio = document.querySelector("#avisoRecordatorio")
+let contenedorCursos = document.getElementById("cursos_disponibles")
 
 //Storage in localStorage
-
 function historialAlumnos () {
     localStorage.setItem(claveListaAlumnos, JSON.stringify(alumnos))
 }
@@ -101,6 +103,73 @@ function mostrarMensajes (textoAEnviar, tipoMensaje) {
 
 function ocultarMensajes () {
     mensaje.innerHTML = ""
+}
+
+function notificarAlUsuario(texto, icono){
+    Swal.fire({
+        toast: true,
+        position: 'top-end',
+        icon: icono,
+        title: texto,
+        showConfirmButton: false,
+        timer: 3000
+    })
+}
+
+async function obtenerCursosYDocentes() {
+    const rpta = await fetch(urlDocentesPorCurso)
+
+    try {
+        if(!rpta.ok) {
+            notificarAlUsuario(
+                "Error al cargar los cursos y docentes",
+                "error"
+            )
+            return []
+        }
+        const cursosArchivo = await rpta.json()
+        return cursosArchivo
+    } catch (error) {
+        notificarAlUsuario(
+            "Error al cargar los cursos y docentes",
+            "error"
+        )
+        return []
+    }
+}
+function mostrarCursosDisponibles() {
+    contenedorCursos.innerHTML = ""
+    cursosDisponibles.forEach(
+        (cursoDisponible) => {
+            contenedorCursos.innerHTML = contenedorCursos.innerHTML +
+            `
+                <div class = "curso_disponible">
+                    <strong> Curso: ${cursoDisponible.curso} </strong>
+                    <span> Docente: ${cursoDisponible.docente} </span>
+                </div>
+            `
+        }
+    )
+}
+
+function cargarListaDesplegableCursos () {
+    curso.innerHTML = 
+    `
+        <option value = ""> Seleccione un curso </option>
+    `
+    cursosDisponibles.forEach(
+        (cursoDisponible) => {
+            let opcionCurso = document.createElement("option")
+            opcionCurso.value = cursoDisponible.curso
+            opcionCurso.innerHTML = cursoDisponible.curso
+            curso.appendChild(opcionCurso)
+        }
+    )
+}
+
+function completarDocente() {
+    let cursoElegido = cursosDisponibles.find((cursoDisponible) => cursoDisponible.curso === curso.value)
+    docente.value = cursoElegido ? cursoElegido.docente : ""
 }
 
 //Generar campos para ingresar las notas
@@ -286,11 +355,25 @@ function eliminarAlumnoPorId(idAlumno){
     resumenAlumnos()
     promediosPorCurso()
 
-    mostrarMensajes(
-        "Se elimnó a: " + alumnoAEliminar.nombre + " " + alumnoAEliminar.apellido,
-        "info"
+    notificarAlUsuario(
+        "Se elimino a " + alumnoAEliminar.nombre + " " + alumnoAEliminar.apellido,
+        "success"
     )
 
+}
+
+async function confirmarEliminacion (alumno) {
+    let respuesta = await Swal.fire({
+        title: '¿Está seguro de eliminar a ' + alumno.nombre + " " + alumno.apellido + "?",
+        text: "Esta acción no se puede deshacer",
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#b3261e',
+        confirmButtonText: 'Si, Eliminar',
+        cancelButtonText: 'Cancelar'
+    })
+
+    return respuesta.isConfirmed
 }
 
 const listarAlumnos = () => {
@@ -325,9 +408,13 @@ const listarAlumnos = () => {
 
                 let botonEliminar = alumnoLi.getElementsByClassName("btn_eliminar")[0]
                 botonEliminar.addEventListener("click",
-                    () => {
-                        eliminarAlumnoPorId(alumno.id)
-                        listarAlumnos()
+                    async () => {
+
+                        const confirmacion = await confirmarEliminacion(alumno)
+                        if (confirmacion) {
+                            eliminarAlumnoPorId(alumno.id)
+                            listarAlumnos()
+                        }
                     }
                 )
 
@@ -340,11 +427,11 @@ const listarAlumnos = () => {
 
 }
 
-function refrescarFormulario (idAlumno) {
+function refrescarFormulario () {
     cargarFiltroCursos()
     resumenAlumnos()
     promediosPorCurso()
-    listarAlumnos(idAlumno)
+    listarAlumnos()
 }
 
 function limpiarFormulario () {
@@ -395,9 +482,9 @@ function cargarAlumnos () {
     limpiarFormulario()
     refrescarFormulario(alumno.id)
 
-    mostrarMensajes(
+    notificarAlUsuario(
         "Se agrego a " + alumno.nombre + " " + alumno.apellido,
-        "exito"
+        "success"
     )
 
 }
@@ -419,11 +506,26 @@ async function cargarAlumnosGuardados() {
     botonAgregarAlumno.disabled = true
     try{
         mostrarMensajes("Cargando alumnos del historial, por favor espere...", "info")
+        
+        cursosDisponibles = await obtenerCursosYDocentes()
         alumnos = await cargarHistorial()
-        mostrarMensajes("Se cargaron " + alumnos.length + " alumnos del historial", "exito")
+
+        mostrarCursosDisponibles()
+        cargarListaDesplegableCursos()
+
+        notificarAlUsuario(
+            "Cursos y alumnos cargados con exito",
+            "success"
+        )
+       
     } catch (error) {
-        mostrarMensajes("Error al cargar los alumnos del historial", "error")
+        Swal.fire({
+            title: 'Error al cargar los datos',
+            text: "No se ha podido cargar la información correctamente, vuelva a intentarlo",
+            icon : "error"
+        })
     } finally {
+        ocultarMensajes()
         botonAgregarAlumno.disabled = false
         refrescarFormulario()
     }
@@ -444,6 +546,10 @@ function iniciarPrograma () {
     buscadorAlumno.addEventListener("keyup", () => listarAlumnos())
     filtroPorCurso.addEventListener("change", () => listarAlumnos())
     filtroPorEstado.addEventListener("change", () => listarAlumnos())
+
+    //Completar docente al elegir el curso
+    curso.addEventListener("change", completarDocente)
+
 
     setTimeout(() => {
         mostrarRecordatorio()

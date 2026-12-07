@@ -1,0 +1,27 @@
+[
+    {
+       "id" : 1,
+       "curso" : "JavaScript",
+       "docente" : "Juan Perez" 
+    },
+    {
+        "id" : 2,
+        "curso" : "React",
+        "docente" : "Maria Lopez"
+    },
+    {
+        "id" : 3,
+        "curso" : "Node.js",
+        "docente" : "Carlos Sanchez"
+    },
+    {
+        "id" : 4,
+        "curso" : "Python",
+        "docente" : "Ana Martinez"
+    },
+    {
+        "id" : 5,
+        "curso" : "Java",
+        "docente" : "Luis Gonzalez"
+    }
+]

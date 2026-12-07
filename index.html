@@ -9,6 +9,7 @@
         <link rel="stylesheet" href="./css/style.css">
 
         <!-- JS -->
+         <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
         <script src="./js/main.js" defer></script>
 
     </head>
@@ -31,6 +32,11 @@
             <div id = "promedios_cursos" class = "promedios_cursos"></div> 
         </section>
 
+        <section class = "panel">
+            <h2> Cursos disponibles </h2>
+            <div id = "cursos_disponibles" class = "cursos_disponibles"></div>
+        </section>
+
         <!-- Formulario de registro de alumnos -->
         <section class = "panel">
             <h2> Registrar alumno </h2>
@@ -48,12 +54,12 @@
 
                 <label>
                     Curso
-                    <input type = "text" id = "curso" placeholder = "Ejem: Español">
+                    <select id = "curso"></select>
                 </label>
 
                 <label>
                     Docente
-                    <input type = "text" id = "docente" placeholder = "Ejem: Diego Rojas">
+                    <input type = "text" id = "docente" placeholder = "Se completa al elegir al curso">
                 </label>
 
                 <label>
@@ -66,7 +72,7 @@
                 <button type = "button" id = "agregar_alumno" class = "btn_agregar_alumno"> Agregar alumno</button>
             </form>
 
-            <p id = "mensaje"></p>
+            <div id = "mensaje"></div>
 
 
         </section>

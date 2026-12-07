@@ -220,11 +220,6 @@ button {
     font-weight: bold;
 }
 
-.mensaje.exito {
-    background-color: #d8f0dc;
-    color: #1e6b2e;
-}
-
 .mensaje.error {
     background-color: #fbdcdc;
     color: #b3261e;
@@ -248,7 +243,7 @@ button {
     padding: 20px;
     text-align: center;
     color: #546e7a;
-    background-color: f4f7fb;
+    background-color: #f4f7fb;
     border: 2px dashed #b8cbe6;
     border-radius: 8px;
 }
@@ -283,5 +278,30 @@ button {
 
 .avisoRecordatorio {
     margin: 0 0 20px 0;
+}
+
+.cursos_disponibles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.curso_disponible {
+    flex: 1 1 200px;
+    padding: 12px 16px;
+    color: #546e7a;
+    background-color: #e8f0fb;
+    border-left: 5px solid #2f7bd0;
+    border-radius: 8px;
+}
+
+.curso_disponible strong,
+.curso_disponible span {
+    display: block;
+    margin: 0 0 6px 0;
+}
+
+.curso_disponible strong {
+    color: #1b4f8a;
 }
 
