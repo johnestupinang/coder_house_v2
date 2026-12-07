@@ -3,6 +3,7 @@ const notaMinima = 3.5
 const cantidadMaximaNotas = 10
 const aprobado = "Aprobado"
 const reprobado = "Reprobado"
+const claveListaAlumnos = "lista_alumnos"
 
 //Definición de arreglos
 let alumnos = []
@@ -53,15 +54,30 @@ let contenedor = document.getElementById("contenedor_alumnos")
 let promedios = document.getElementById("promedios_cursos")
 let resumen = document.querySelector("#resumen")
 let mensaje = document.querySelector("#mensaje")
+let avisoRecordatorio = document.querySelector("#avisoRecordatorio")
 
 //Storage in localStorage
 
 function historialAlumnos () {
-    localStorage.setItem("lista_alumnos", JSON.stringify(alumnos))
+    localStorage.setItem(claveListaAlumnos, JSON.stringify(alumnos))
 }
 
-function cargarHistorial () {
-    let listaAlumnosHistorial = localStorage.getItem("lista_alumnos") ?? []
+function obtenerAlumnosGuardadosEnElHistorial () {
+    const promesa = new Promise ( (resolve, reject) => {
+        setTimeout(() => {
+                try {
+                    resolve (JSON.parse(localStorage.getItem(claveListaAlumnos)) ?? [])
+                } catch (error) {
+                    reject("Los datos historicos no se pudieron cargar correctamente: " + error)
+                }
+        }, 3000)
+
+    } )
+    return promesa
+}
+
+async function cargarHistorial () {
+    let listaAlumnosHistorial = await obtenerAlumnosGuardadosEnElHistorial()
     let listaAlumnos = []
 
     listaAlumnosHistorial.forEach(
@@ -72,6 +88,7 @@ function cargarHistorial () {
         }
     )
     return listaAlumnos
+
 }
 
 // Mostrar/Ocultar mensajes
@@ -223,8 +240,8 @@ function promediosPorCurso () {
             
             let promedioCurso = sumaPromediosPorAlumno / alumnosDelCurso.length
 
-            let card = document.createElement("div")
-            card.className = "curso_promedio"            
+            let card = document.createElement("div")    
+            card.className = "curso_promedio"     
             card.innerHTML = 
             `
                 Curso:             <span> ${nombreCurso} </span>      
@@ -270,7 +287,7 @@ function eliminarAlumnoPorId(idAlumno){
     promediosPorCurso()
 
     mostrarMensajes(
-        "Se elimno a: " + alumnoAEliminar.nombre + " " + alumnoAEliminar.apellido,
+        "Se elimnó a: " + alumnoAEliminar.nombre + " " + alumnoAEliminar.apellido,
         "info"
     )
 
@@ -385,10 +402,35 @@ function cargarAlumnos () {
 
 }
 
-function iniciarPrograma () {
+function mostrarRecordatorio () {
+    let cantidadAlumnosReprobados = alumnos.filter((alumno) => alumno.obtenerEstado() === reprobado).length
 
-    //Cargar el historial de alumnos del localStorage
-    alumnos = cargarHistorial()
+    avisoRecordatorio.innerHTML =
+    `
+        <div class = "mensaje info"> 
+            <strong>Recordatorio:</strong> 
+            Actualmente hay: ${cantidadAlumnosReprobados} alumnos reprobados.
+            <span>Recuerede que la nota minima para aprobar es: ${notaMinima}.</span>
+        </div>
+    `
+}
+
+async function cargarAlumnosGuardados() {
+    botonAgregarAlumno.disabled = true
+    try{
+        mostrarMensajes("Cargando alumnos del historial, por favor espere...", "info")
+        alumnos = await cargarHistorial()
+        mostrarMensajes("Se cargaron " + alumnos.length + " alumnos del historial", "exito")
+    } catch (error) {
+        mostrarMensajes("Error al cargar los alumnos del historial", "error")
+    } finally {
+        botonAgregarAlumno.disabled = false
+        refrescarFormulario()
+    }
+}
+
+
+function iniciarPrograma () {
 
     //Cargar Alumnos
     botonAgregarAlumno.addEventListener("click", cargarAlumnos)
@@ -403,7 +445,11 @@ function iniciarPrograma () {
     filtroPorCurso.addEventListener("change", () => listarAlumnos())
     filtroPorEstado.addEventListener("change", () => listarAlumnos())
 
-    refrescarFormulario()
+    setTimeout(() => {
+        mostrarRecordatorio()
+    }, 3000)
+
+    cargarAlumnosGuardados()
 
 }
 
